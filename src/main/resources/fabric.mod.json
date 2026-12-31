@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "survival-ledger",
+	"version": "${version}",
+	"name": "Survival Ledger",
+	"description": "A Fabric mod project for Survival Ledger.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"id.usamah.survivalledger.SurvivalLedger"
+		],
+		"client": [
+			"id.usamah.survivalledger.SurvivalLedgerClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
