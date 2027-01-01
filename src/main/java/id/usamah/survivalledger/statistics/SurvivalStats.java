@@ -7,21 +7,27 @@ public final class SurvivalStats {
 	private SurvivalStats() {}
 
 	public static long playTimeMillis(ServerPlayer player) {
-		return Math.max(0, player.getAttachedOrElse(PlayerStatsAttachments.PLAY_TIME_MILLIS, 0L));
+		return Math.max(0, player.getAttachedOrCreate(PlayerStatsAttachments.PLAY_TIME_MILLIS));
 	}
 
 	public static int deaths(ServerPlayer player) {
-		return Math.max(0, player.getAttachedOrElse(PlayerStatsAttachments.DEATHS, 0));
+		return Math.max(0, player.getAttachedOrCreate(PlayerStatsAttachments.DEATHS));
 	}
 
 	public static long craftingActions(ServerPlayer player) {
-		return Math.max(0, player.getAttachedOrElse(PlayerStatsAttachments.CRAFTING_ACTIONS, 0L));
+		return Math.max(0, player.getAttachedOrCreate(PlayerStatsAttachments.CRAFTING_ACTIONS));
 	}
 
 	public static void addPlayTimeMillis(ServerPlayer player, long elapsedMillis) {
 		if (elapsedMillis > 0) {
 			player.setAttached(PlayerStatsAttachments.PLAY_TIME_MILLIS, playTimeMillis(player) + elapsedMillis);
 		}
+	}
+
+	public static void syncCurrentValues(ServerPlayer player) {
+		player.setAttached(PlayerStatsAttachments.PLAY_TIME_MILLIS, playTimeMillis(player));
+		player.setAttached(PlayerStatsAttachments.DEATHS, deaths(player));
+		player.setAttached(PlayerStatsAttachments.CRAFTING_ACTIONS, craftingActions(player));
 	}
 
 	public static void recordDeath(ServerPlayer player) {

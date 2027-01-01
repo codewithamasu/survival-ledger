@@ -1,6 +1,15 @@
 # Survival Ledger
 
-Survival Ledger is a Minecraft Java Edition mod built with Fabric. This repository contains the initial project scaffold; no gameplay or statistics features have been added yet.
+Survival Ledger is a small Fabric mod that keeps a compact survival summary visible while you play.
+
+## Features
+
+- HUD with active-world playtime, deaths, and crafting actions.
+- Press **H** to show or hide the HUD. Change the binding under **Options → Controls → Key Binds**.
+- Use `/ledger` to print the current summary in chat.
+- Statistics are stored per player and carried through death.
+
+Crafting actions count each time a crafted result is taken from the result slot. They do not count individual items in the output stack.
 
 ## Technology Stack
 
@@ -33,6 +42,10 @@ gradlew.bat build
 
 The built mod JAR is written to `build/libs/`.
 
+## Install
+
+Use Minecraft **26.4.1** with Fabric Loader **0.20.1 or newer** and Fabric API **0.170.1+26.4.1 or newer**. Copy `survival-ledger-1.0.0-alpha.1.jar` from `build/libs/` into the instance's `mods` directory.
+
 ## Project Status
 
-The common and client Fabric entrypoints are registered and intentionally empty. The Gradle build has been validated; the project is ready for feature development.
+This is an early alpha release. The build is verified; playtime pause behavior, HUD visibility, death tracking, and crafting-action counts should be checked in-game on the supported Minecraft version.

@@ -3,8 +3,9 @@
 	"id": "survival-ledger",
 	"version": "${version}",
 	"name": "Survival Ledger",
-	"description": "A Fabric mod project for Survival Ledger.",
+	"description": "A compact survival HUD for playtime, deaths, and crafting actions.",
 	"license": "MIT",
+	"icon": "assets/survival-ledger/icon.png",
 	"environment": "*",
 	"mixins": [
 		"survival-ledger.mixins.json"

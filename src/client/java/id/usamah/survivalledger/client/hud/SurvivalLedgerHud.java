@@ -32,9 +32,9 @@ public final class SurvivalLedgerHud {
 				return;
 			}
 
-			long playTime = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.PLAY_TIME_MILLIS, 0L)) / 1_000;
-			int deaths = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.DEATHS, 0));
-			long craftingActions = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.CRAFTING_ACTIONS, 0L));
+			long playTime = Math.max(0, minecraft.player.getAttachedOrCreate(PlayerStatsAttachments.PLAY_TIME_MILLIS)) / 1_000;
+			int deaths = Math.max(0, minecraft.player.getAttachedOrCreate(PlayerStatsAttachments.DEATHS));
+			long craftingActions = Math.max(0, minecraft.player.getAttachedOrCreate(PlayerStatsAttachments.CRAFTING_ACTIONS));
 			int x = 8;
 			int y = 8;
 			int width = 140;
