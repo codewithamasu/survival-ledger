@@ -14,6 +14,10 @@ public final class SurvivalStats {
 		return Math.max(0, player.getAttachedOrElse(PlayerStatsAttachments.DEATHS, 0));
 	}
 
+	public static long craftingActions(ServerPlayer player) {
+		return Math.max(0, player.getAttachedOrElse(PlayerStatsAttachments.CRAFTING_ACTIONS, 0L));
+	}
+
 	public static void addPlayTimeMillis(ServerPlayer player, long elapsedMillis) {
 		if (elapsedMillis > 0) {
 			player.setAttached(PlayerStatsAttachments.PLAY_TIME_MILLIS, playTimeMillis(player) + elapsedMillis);
@@ -22,6 +26,10 @@ public final class SurvivalStats {
 
 	public static void recordDeath(ServerPlayer player) {
 		player.setAttached(PlayerStatsAttachments.DEATHS, deaths(player) + 1);
+	}
+
+	public static void recordCraftingAction(ServerPlayer player) {
+		player.setAttached(PlayerStatsAttachments.CRAFTING_ACTIONS, craftingActions(player) + 1);
 	}
 
 	public static String formatDuration(long totalSeconds) {

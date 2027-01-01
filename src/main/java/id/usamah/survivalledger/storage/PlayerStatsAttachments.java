@@ -18,6 +18,11 @@ public final class PlayerStatsAttachments {
 		builder -> builder.persistent(Codec.INT).copyOnDeath()
 			.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly())
 	);
+	public static final AttachmentType<Long> CRAFTING_ACTIONS = AttachmentRegistry.create(
+		Identifier.parse("survival-ledger:crafting_actions"),
+		builder -> builder.persistent(Codec.LONG).copyOnDeath()
+			.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.targetOnly())
+	);
 
 	private PlayerStatsAttachments() {}
 }

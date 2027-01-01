@@ -34,14 +34,16 @@ public final class SurvivalLedgerHud {
 
 			long playTime = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.PLAY_TIME_MILLIS, 0L)) / 1_000;
 			int deaths = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.DEATHS, 0));
+			long craftingActions = Math.max(0, minecraft.player.getAttachedOrElse(PlayerStatsAttachments.CRAFTING_ACTIONS, 0L));
 			int x = 8;
 			int y = 8;
-			int width = 126;
-			graphics.fill(x - 4, y - 4, x + width, y + 35, 0x99000000);
+			int width = 140;
+			graphics.fill(x - 4, y - 4, x + width, y + 47, 0x99000000);
 			graphics.text(minecraft.font, Component.literal("SURVIVAL LEDGER"), x, y, 0xFFFFFFFF);
 			graphics.text(minecraft.font,
 				Component.literal("Time  " + SurvivalStats.formatDuration(playTime)), x, y + 12, 0xFFE0E0E0);
 			graphics.text(minecraft.font, Component.literal("Deaths  " + deaths), x, y + 23, 0xFFE0E0E0);
+			graphics.text(minecraft.font, Component.literal("Crafts  " + craftingActions), x, y + 34, 0xFFE0E0E0);
 		});
 	}
 }

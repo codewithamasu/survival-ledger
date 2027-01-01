@@ -16,7 +16,9 @@ public final class LedgerCommand {
 				ServerPlayer player = context.getSource().getPlayerOrException();
 				long seconds = SurvivalStats.playTimeMillis(player) / 1_000;
 				context.getSource().sendSuccess(
-					() -> Component.literal("Survival time: " + SurvivalStats.formatDuration(seconds)), false);
+					() -> Component.literal("Survival time: " + SurvivalStats.formatDuration(seconds)
+						+ " | Deaths: " + SurvivalStats.deaths(player)
+						+ " | Crafting actions: " + SurvivalStats.craftingActions(player)), false);
 				return 1;
 			}))
 		);

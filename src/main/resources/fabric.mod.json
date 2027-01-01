@@ -6,6 +6,9 @@
 	"description": "A Fabric mod project for Survival Ledger.",
 	"license": "MIT",
 	"environment": "*",
+	"mixins": [
+		"survival-ledger.mixins.json"
+	],
 	"entrypoints": {
 		"main": [
 			"id.usamah.survivalledger.SurvivalLedger"
